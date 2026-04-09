@@ -1,0 +1,31 @@
+.cursor {
+  width: 12px;
+  height: 12px;
+  background: var(--accent2);
+  border-radius: 50%;
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s, transform 0.2s, opacity 0.2s;
+  mix-blend-mode: screen;
+}
+
+.cursorTrail {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(108, 99, 255, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: all 0.12s var(--easing);
+}
+
+@media (max-width: 768px) {
+  .cursor,
+  .cursorTrail {
+    display: none;
+  }
+}

@@ -1,0 +1,199 @@
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.info .title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-top: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.desc {
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  line-height: 42px;
+  text-align: center;
+}
+
+.detail strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.detail a,
+.detail span {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.detail a:hover {
+  color: var(--accent2);
+}
+
+/* Form */
+.formWrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.group {
+  position: relative;
+}
+
+.group input,
+.group select,
+.group textarea {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem 0.7rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  resize: none;
+  appearance: none;
+}
+
+.group input:focus,
+.group select:focus,
+.group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+.group label {
+  position: absolute;
+  top: 1rem;
+  left: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  transition: all 0.2s var(--easing);
+  pointer-events: none;
+}
+
+/* Float label on focus or filled */
+.group input:focus ~ label,
+.group input:not(:placeholder-shown) ~ label,
+.group select:focus ~ label,
+.group textarea:focus ~ label,
+.group textarea:not(:placeholder-shown) ~ label {
+  top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--accent2);
+  letter-spacing: 0.06em;
+}
+
+.labelRaised {
+  top: 0.35rem !important;
+  font-size: 0.72rem !important;
+  color: var(--accent2) !important;
+  letter-spacing: 0.06em !important;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: var(--grad1);
+  color: #fff;
+  border: none;
+  cursor: none;
+  transition: all 0.3s var(--easing);
+  box-shadow: 0 4px 24px rgba(108, 99, 255, 0.4);
+}
+
+.submit svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(108, 99, 255, 0.6);
+}
+
+.submit:disabled {
+  opacity: 0.7;
+}
+
+.success {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--green);
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  padding: 12px;
+  border-radius: var(--radius);
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .submit { cursor: pointer; }
+}

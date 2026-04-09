@@ -1,0 +1,79 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: none;
+  transition: all 0.3s var(--easing);
+  position: relative;
+  overflow: hidden;
+  border: none;
+  text-decoration: none;
+}
+
+.btn :global(svg) {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  transition: background 0.3s;
+}
+
+.btn:hover::after {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.primary {
+  background: var(--grad1);
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(108, 99, 255, 0.4);
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(108, 99, 255, 0.6);
+}
+
+.primary:active {
+  transform: translateY(0);
+}
+
+.ghost {
+  border: 1px solid var(--border2) !important;
+  color: var(--text);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+}
+
+.ghost:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.full {
+  width: 100%;
+  justify-content: center;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 768px) {
+  .btn {
+    cursor: pointer;
+  }
+}

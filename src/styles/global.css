@@ -1,0 +1,162 @@
+/* ============================================================
+   INFOCERA — GLOBAL STYLES & CSS VARIABLES
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #05060f;
+  --bg2:       #080a18;
+  --surface:   rgba(255,255,255,0.04);
+  --surface2:  rgba(255,255,255,0.07);
+  --border:    rgba(255,255,255,0.08);
+  --border2:   rgba(255,255,255,0.14);
+
+  --text:      #e8eaf6;
+  --text-muted:#7b82a8;
+  --text-dim:  #454b6e;
+
+  --accent:    #6c63ff;
+  --accent2:   #00d4ff;
+  --accent3:   #a78bfa;
+  --pink:      #f472b6;
+  --green:     #34d399;
+
+  --grad1: linear-gradient(135deg, #6c63ff, #00d4ff);
+  --grad2: linear-gradient(135deg, #a78bfa, #6c63ff);
+  --grad3: linear-gradient(135deg, #00d4ff, #34d399);
+
+  --radius:    16px;
+  --radius-lg: 24px;
+  --shadow:    0 8px 40px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px rgba(108,99,255,0.25);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --nav-h: 72px;
+  --easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* Typography */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+em {
+  font-style: normal;
+  background: var(--grad1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Layout helpers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  padding: 120px 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Scroll animations */
+.reveal, .reveal-card, .reveal-left, .reveal-right {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--easing), transform 0.7s var(--easing);
+}
+.reveal-left  { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+.reveal-card  {
+  transform: translateY(40px);
+  transition-delay: var(--delay, 0s);
+}
+.revealed {
+  opacity: 1 !important;
+  transform: translate(0,0) !important;
+}
+
+/* Ripple */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  pointer-events: none;
+  animation: rippleAnim 0.6s ease-out forwards;
+}
+@keyframes rippleAnim {
+  from { width: 0; height: 0; opacity: 1; transform: translate(-50%,-50%) scale(0); }
+  to   { width: 300px; height: 300px; opacity: 0; transform: translate(-50%,-50%) scale(1); }
+}
+
+/* Keyframes */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.7; }
+}
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33%       { transform: translate(40px,-60px) scale(1.05); }
+  66%       { transform: translate(-30px,40px) scale(0.95); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes orbPulse {
+  0%, 100% { box-shadow: 0 0 80px rgba(108,99,255,0.5), 0 0 160px rgba(108,99,255,0.2); transform: scale(1); }
+  50%       { box-shadow: 0 0 120px rgba(108,99,255,0.7), 0 0 240px rgba(108,99,255,0.3); transform: scale(1.04); }
+}
+@keyframes chipFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes marqueeScroll { to { transform: translateX(-50%); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .section { padding: 80px 0; }
+}
