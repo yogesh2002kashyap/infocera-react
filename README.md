@@ -1,3 +1,4 @@
+
 # Infocera — React Application
 
 A full React conversion of the Infocera tech company website, built with Vite, React 18, and CSS Modules.
